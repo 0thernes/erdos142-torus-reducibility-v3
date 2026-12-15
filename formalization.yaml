@@ -1,4 +1,4 @@
-# yaml-language-server: \=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
 # SPDX-License-Identifier: Apache-2.0
 version: v0.4
 project:
@@ -13,14 +13,12 @@ project:
     (NoLine27, NoPlane76) are certified externally by dual independent C++20 verifiers (251,666,838 K4
     tuples -> 0 hits).'
   authors:
-  - name: Alexander Stephen Donahue
-    github: 0thernes
-    orcid: 0009-0006-8168-9648
+  - Alexander Stephen Donahue
   responsible_maintainers:
-  - name: Alexander Stephen Donahue
-    github: 0thernes
-    orcid: 0009-0006-8168-9648
+  - Alexander Stephen Donahue
   license: Apache-2.0
+  orcid: 0009-0006-8168-9648
+  github: 0thernes
 classification:
   arxiv:
   - math.CO
