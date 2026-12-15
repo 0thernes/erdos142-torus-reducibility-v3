@@ -5,7 +5,7 @@ Author: Alexander Stephen Donahue (Independent Researcher, Spokane, WA, USA)
 ORCID: 0009-0006-8168-9648
 
 PALOMAR ISOLATED ZERO-IMPORT STATEMENT FILE (`Challenge.lean`) — Pillar 2.
-Contains ONLY self-contained definitions and the 8 headline theorem statements (with `sorry`
+Contains self-contained definitions and the 6 selected 3D Palomar targets (+ 2 auxiliary declarations) (with `sorry`
 stubs strictly matching `Solution.lean` byte-for-byte in signature). Zero external imports.
 -/
 module
@@ -132,7 +132,7 @@ theorem torus_v3_shatter_74_243 (hNo76 : NoPlane76)
     243 * count3 (9 * m) S ≤ 74 * (9 * m) ^ 3 := by
   sorry
 
-/-- Target 6: Strict rational separation beating Çıracıoğlu's `25/81` world record by `1/243`. -/
+/-- Target 6: Auxiliary arithmetic comparison `74/243 < 25/81` (not selected in comparator.json). -/
 theorem strict_shatter_vs_ciracioglu : 74 * 81 < 25 * 243 ∧ 222 * 81 < 25 * 729 := by
   sorry
 

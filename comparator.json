@@ -5,16 +5,14 @@
     "TorusReducible.Palomar.isMidpointReducible_iff_peels_empty_3",
     "TorusReducible.Palomar.reducible_F3_3_le_9",
     "TorusReducible.Palomar.cap9Witness_exact",
+    "TorusReducible.Palomar.noLine27_unconditional",
     "TorusReducible.Palomar.c9_cube_shatter_222",
-    "TorusReducible.Palomar.torus_v3_shatter_74_243",
-    "TorusReducible.Palomar.strict_shatter_vs_ciracioglu",
-    "TorusReducible.Palomar.c5_2_witnesses_and_noncollinear_core",
-    "TorusReducible.Palomar.noLine27_unconditional"
+    "TorusReducible.Palomar.torus_v3_shatter_74_243"
   ],
+  "definition_names": [],
   "permitted_axioms": [
     "propext",
     "Classical.choice",
     "Quot.sound"
-  ],
-  "definition_names": []
+  ]
 }

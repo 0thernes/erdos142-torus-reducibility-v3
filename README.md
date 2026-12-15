@@ -1,41 +1,33 @@
-# Pillar 2: Shattering the 3D Midpoint-Reducible Torus Density Ceiling: M((Z/9Z)^3) <= 222 and v_3 <= 74/243
+# 3D Midpoint-Reducible Torus Density Bounds: Unconditional `NoLine27` (`M(C_3^2 × C_9) ≤ 26`) and Conditional `M((ℤ/9ℤ)^3) ≤ 222` / `v_3 ≤ 74/243`
 
 - **Author:** Alexander Stephen Donahue (Independent Researcher, Spokane, Washington, USA)
 - **ORCID:** [0009-0006-8168-9648](https://orcid.org/0009-0006-8168-9648) · **GitHub:** [https://github.com/0thernes](https://github.com/0thernes) · **Email:** `0_0@0thernes.art`
-- **Version:** `v1.0.0` (2026-12-14) · **Status:** *Not peer reviewed*
-- **Licenses:** Code (`*.lean`, `*.py`, `*.cpp`) under **Apache-2.0** (`LICENSE`); manuscript and docs under **CC-BY-4.0** (`LICENSE-DOCS`).
+- **Release Version:** `v1.0.0` (Zenodo DOI [`10.5281/zenodo.25225162`](https://doi.org/10.5281/zenodo.25225162) · SWHID `swh:1:snp:62f906f105f671afdfaaaef22cc61470deb223f9`) · **Status:** *Not peer reviewed*
+- **License:** **Apache-2.0** (`LICENSE` governs the entire repository snapshot, including code, documentation, and included manuscript files).
 
-## Executive Summary
+## Scope & Selected Palomar Targets (`comparator.json`, 6 declarations)
 
-Shatters the Dec 12, 2026 3D midpoint-reducible torus density record (v_3 <= 25/81 = 75/243) down to M((Z/9Z)^3) <= 222 and v_3 <= 74/243 ~= 0.304527 (strict rational gain 1/243 = 3/729). Combines a 100% zero-Mathlib, zero-bv_decide Lean 4.35.0 F_3^3 affine-plane deficit proof (|T| <= 6 + D) and global (Z/(9m)Z)^3 reduction from NoLine27 & NoPlane76 with dual independent C++20 exhaustive certification (251,666,838 K4 tuples across all 7 orbits, 0 hits; audited by zero-symmetry brute-force), plus explicit C_5^2 size-10 reducible and size-9 inclusion-minimal non-collinear core witnesses.
+All six selected declarations in `Challenge.lean` / `Solution.lean` are proved in zero-Mathlib, zero-`bv_decide` Lean `4.35.0` for the hereditary distinct-endpoint midpoint-reducibility property on finite 3D discrete tori `(ℤ/mℤ)^3` (every nonempty subset `B ⊆ S` contains a point `y ∈ B` that is the midpoint of no pair of distinct endpoints `x ≠ z` in `B` satisfying `x + z ≡ 2y (mod m)`):
 
-## Deliverables
+1. `isMidpointReducible_iff_peels_empty_3`: Exact equivalence between hereditary core-free reducibility and complete iterative peeling on `(ℤ/mℤ)^3`.
+2. `reducible_F3_3_le_9`: Pure-kernel affine-plane double-counting proof of `M((ℤ/3ℤ)^3) ≤ 9` (zero `bv_decide`).
+3. `cap9Witness_exact`: Explicit exactness witness `M((ℤ/3ℤ)^3) = 9`.
+4. `noLine27_unconditional`: **Unconditional pure-kernel Lean 4.35.0 proof of `NoLine27` (`M(C_3^2 × C_9) ≤ 26`)** via `AGL(3,3)` uniqueness of 9-caps, the 9-cap Sumset Dichotomy, stabilizer collapse to two carry vectors, and verified cross-fibre core certificates (`TorusReducible/NoLine27.lean`, zero C++, zero SAT, zero `bv_decide`).
+5. `c9_cube_shatter_222`: **Conditional upper bound** `NoPlane76 → M((ℤ/9ℤ)^3) ≤ 222` (using the unconditional Lean proof of `NoLine27`).
+6. `torus_v3_shatter_74_243`: **Conditional all-multiples 3D torus density bound** `NoPlane76 → ∀ m ≥ 1, 243 * |S| ≤ 74 * (9m)^3` (`v_3 ≤ 74/243 ≈ 0.304527` on `(ℤ/(9m)ℤ)^3`).
 
-- **AMS-LaTeX White Paper:** `paper/main.pdf` (source: `paper/main.tex`, `paper/refs.bib`, arXiv bundle: `paper/arxiv_submission.tar.gz`)
-- **Isolated Palomar Statement File:** `Challenge.lean` (7 targets in `TorusReducible.Palomar`)
-- **Complete Proof & Axiom Audit:** `Solution.lean`, `VerifyAxioms.lean`, `TorusReducible/`, `comparator.json`, `formalization.yaml`
-- **Verification Receipts:** `audit_artifacts/six_kernel_report.json`, `audit_artifacts/oracle_report.json`
-- **Integrity & Release Docs:** `STATEMENT_FIDELITY.md`, `CLAIMS.md`, `LIMITATIONS.md`, `REPLICATION.md`, `CITATION.cff`, `CHECKSUMS.sha256`
+*(Auxiliary project-level declarations `strict_shatter_vs_ciracioglu` and `c5_2_witnesses_and_noncollinear_core` remain in `TorusReducible/` outside `comparator.json`.)*
 
-## Verbatim Multi-Kernel Verification Summary
+## Trust Boundary & Numerical Comparison
 
-| Verification Stage | Status | Exit Code | Time (s) |
-| :--- | :---: | :---: | :---: |
-| 1. Primary Lean 4.35.0 kernel (lake build) | PASS | `0` | 0.28 |
-| 1b. Verbatim #print axioms audit (lean VerifyAxioms.lean) | PASS | `0` | 0.99 |
-| Axiom Policy Audit (<= [propext, Classical.choice, Quot.sound]) | PASS | `0` | 0.00 |
-| Static Hygiene Scan | PASS | `0` | 0.00 |
-| 2. leanchecker --fresh Solution | PASS | `0` | 159.07 |
-| 3. leanchecker-paranoid --fresh Solution | PASS | `0` | 220.40 |
-| 4. lean4lean --fresh Solution | N/A (4.35.0 module header) | `1` | 1.92 |
-| 5a. leanexport Solution | PASS | `0` | 43.78 |
-| 5b. con-leche --verified Solution.export | PASS | `0` | 52.74 |
-| 6. con-ron --verified Solution.export | PASS | `0` | 19.98 |
-| 7. nanoda_bin Solution.export | PASS | `0` | 141.27 |
-| Challenge/Solution Exact Signature Match | PASS | `0` | 0.00 |
-| Negative Tamper Test (False Bound Rejected) | PASS | `1` | 0.00 |
+- **Exact Lean vs. External Trust Boundary:** Targets 1–4 (`isMidpointReducible_iff_peels_empty_3`, `reducible_F3_3_le_9`, `cap9Witness_exact`, and `noLine27_unconditional`) are **100% unconditional in Lean 4.35.0**. Targets 5–6 (`M((ℤ/9ℤ)^3) ≤ 222` and `v_3 ≤ 74/243`) are proved in Lean **conditionally on the single remaining finite local hypothesis `NoPlane76`** (`M(C_3 × C_9^2) ≤ 75`). That finite hypothesis is independently certified outside the Lean kernel by two separate C++20 programs (`verify_c3_c9_c9_7orbits.cpp`: `251,666,838` `K_4` tuples across all 7 orbits → `0` hits in `30.7s`; `audit_c3_c9_c9.cpp`: zero-symmetry brute-force audit + 200/200 naive equivalence check, `EXIT 0`).
+- **Numerical Comparison:** Numerically, `74/243 ≈ 0.304527` improves on the `1/3` (`81/243`) F_3^3 baseline by `7/243` and is strictly smaller than `25/81 = 75/243 ≈ 0.308642` by `1/243`. Any comparison to `25/81` is stated here strictly as a numerical comparison of the conditional bound `74/243` (under `NoPlane76`).
+
+## Verification Summary (Palomar CI vs. Local Self-Assessment)
+
+- **Palomar Registry Mechanical Verification:** Prior submission `lgk2pxngbagk` (`PalomarSubmission` run `49481527162`, `2m 12s`, `lake comparator` `1m 23s`) passed mechanical verification using Lean `4.35.0`, `con-ron`, and `NanoDa`.
+- **Local Self-Assessment:** Freshly verified locally with `lake build`, `lake env lean VerifyAxioms.lean` (all selected targets strictly within `[propext, Classical.choice, Quot.sound]`), local checker modes (`leanchecker --fresh`, `leanchecker-paranoid --fresh`), three external kernel implementations (`con-leche --verified`, `con-ron --verified`, `nanoda_bin`; bundled `lean4lean` N/A on Lean `4.35.0` `module` `.olean` files), and fresh re-execution of both C++20 `NoPlane76` verifiers.
 
 ## Honest Boundary Notice
 
-- **Erdos Problem #142 remains OPEN.** See `CLAIMS.md` and `LIMITATIONS.md` for full scope and verification boundaries.
-- AI-assisted research and formalization disclosure is included in `LIMITATIONS.md` and the manuscript acknowledgments.
+- **Erdős Problem #142 remains OPEN.** This repository is an unrefereed research formalization produced with disclosed AI assistance under human direction. See `CLAIMS.md` and `LIMITATIONS.md`.

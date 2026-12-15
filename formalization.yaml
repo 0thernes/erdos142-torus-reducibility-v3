@@ -2,18 +2,16 @@
 # SPDX-License-Identifier: Apache-2.0
 version: v0.4
 project:
-  name: 'Shattering the 3D Midpoint-Reducible Torus Density Ceiling: M((Z/9Z)^3) <= 222 and v_3 <= 74/243
-    in Zero-Mathlib Lean 4'
-  description: 'Zero-Mathlib, zero-bv_decide Lean 4.35.0 formalization of: (1) midpoint-reducibility iff
-    complete peeling on finite odd-order abelian groups; (2) exact F_3^3 affine-plane deficit bound |T|
-    <= 6 + D and sharp cap bound M(F_3^3) = 9; (3) the global 3D torus reduction (NoLine27 and NoPlane76
-    => M((Z/9Z)^3) <= 222 and v_3 <= 74/243 < 25/81), strictly improving Ciracioglu''s 25/81 by 1/243;
-    and (4) explicit C_5^2 size-10 reducible and size-9 inclusion-minimal non-collinear core witnesses;
-    and (5) 100% pure-kernel unconditional proof of NoLine27 (M(C_3^2 x C_9) <= 26) via the 9-cap
-    Sumset Dichotomy, eliminating NoLine27 from the external trust boundary.
-    8 Palomar targets verified across five independent Lean 4.35.0 kernels; the sole remaining external
-    finite obstruction (NoPlane76) is certified by dual independent C++20 verifiers (251,666,838 K4
-    tuples -> 0 hits).'
+  name: '3D Midpoint-Reducible Torus Density Bounds: Unconditional NoLine27 and Conditional M((Z/9Z)^3)
+    <= 222 / v_3 <= 74/243 in Zero-Mathlib Lean 4'
+  description: 'Zero-Mathlib, zero-bv_decide Lean 4.35.0 formalization of 6 Palomar-selected 3D torus
+    theorems: (1) exact equivalence of hereditary distinct-endpoint midpoint-reducibility and iterative
+    peeling on (Z/mZ)^3; (2) pure double-counting proof of M((Z/3Z)^3) <= 9 and exactness witness M((Z/3Z)^3)
+    = 9; (3) unconditional pure-kernel Lean proof of NoLine27 (M(C_3^2 x C_9) <= 26) via the 9-cap Sumset
+    Dichotomy (zero C++, zero SAT, zero bv_decide); and (4) conditional upper bounds NoPlane76 => M((Z/9Z)^3)
+    <= 222 and NoPlane76 => v_3 <= 74/243 on (Z/(9m)Z)^3 for all m >= 1 (numerically 74/243 < 25/81 by
+    1/243). The sole remaining finite hypothesis NoPlane76 is certified externally by dual independent
+    C++20 verifiers (251,666,838 K4 tuples -> 0 hits).'
   authors:
   - Alexander Stephen Donahue
   responsible_maintainers:
@@ -33,16 +31,17 @@ classification:
   - 03B35
   - 68V15
 sources:
-- title: 'Shattering the 3D Midpoint-Reducible Torus Density Ceiling: M((Z/9Z)^3) <= 222 and v_3 <= 74/243'
+- title: '3D Midpoint-Reducible Torus Density Bounds: Unconditional NoLine27 and Conditional M((Z/9Z)^3)
+    <= 222 / v_3 <= 74/243'
   authors:
   - Alexander Stephen Donahue
   id: https://github.com/0thernes/erdos142-torus-reducibility-v3
   type: original-proof
   relationship: other
   author_endorsement: participated
-  note: Original zero-Mathlib Lean 4.35.0 formalization and AMS-LaTeX preprint (not externally peer reviewed);
-    NoLine27 and the global reduction are 100% Lean-kernel verified while NoPlane76 is the sole explicit
-    hypothesis certified by dual C++20 verifiers.
+  note: Original zero-Mathlib Lean 4.35.0 formalization and preprint (not externally peer reviewed; Zenodo
+    DOI 10.5281/zenodo.25225162). NoLine27 and the global 3D reduction are Lean-kernel verified; NoPlane76
+    is an explicit Lean hypothesis certified externally by dual C++20 verifiers.
 - title: A new lower bound for sets without three-term arithmetic progressions
   authors:
   - Christian Elsholtz
@@ -53,10 +52,10 @@ sources:
   relationship: background
   author_endorsement: not-contacted
 status:
-  scope: '8 Palomar-isolated zero-Mathlib Lean 4.35.0 theorems verified across five independent kernels.
-    Explicit trust boundary: NoLine27 (M(C_3^2 x C_9) <= 26) is now 100% Lean-kernel verified; NoPlane76
-    is the sole hypothesis passed to the Lean reduction and verified independently by dual C++20 exhaustions
-    (251,666,838 K4 tuples, 0 hits). Erdos Problem #142 remains open.'
+  scope: '6 Palomar-selected zero-Mathlib Lean 4.35.0 declarations: 4 unconditional theorems (including
+    pure-kernel NoLine27) and 2 conditional 3D torus upper bounds (NoPlane76 => M((Z/9Z)^3) <= 222 and
+    v_3 <= 74/243, numerically < 25/81). NoPlane76 is verified externally by dual C++20 programs. Erdos
+    Problem #142 remains open.'
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: &id001
@@ -79,27 +78,17 @@ status:
     sorry_count: 0
     axioms: *id001
     comparator_config: comparator.json
+  - declaration: TorusReducible.Palomar.noLine27_unconditional
+    file: Solution.lean
+    sorry_count: 0
+    axioms: *id001
+    comparator_config: comparator.json
   - declaration: TorusReducible.Palomar.c9_cube_shatter_222
     file: Solution.lean
     sorry_count: 0
     axioms: *id001
     comparator_config: comparator.json
   - declaration: TorusReducible.Palomar.torus_v3_shatter_74_243
-    file: Solution.lean
-    sorry_count: 0
-    axioms: *id001
-    comparator_config: comparator.json
-  - declaration: TorusReducible.Palomar.strict_shatter_vs_ciracioglu
-    file: Solution.lean
-    sorry_count: 0
-    axioms: *id001
-    comparator_config: comparator.json
-  - declaration: TorusReducible.Palomar.c5_2_witnesses_and_noncollinear_core
-    file: Solution.lean
-    sorry_count: 0
-    axioms: *id001
-    comparator_config: comparator.json
-  - declaration: TorusReducible.Palomar.noLine27_unconditional
     file: Solution.lean
     sorry_count: 0
     axioms: *id001
@@ -114,14 +103,15 @@ automation:
     - Gemini (Antigravity)
     - Claude / Codex (local agentic workflows)
     framework: Antigravity
-    tool_setup: Zero-Mathlib Lean 4.35.0, five independent kernel checkers (lean, leanchecker, leanchecker-paranoid,
-      con-leche, con-ron, nanoda_bin), exact Python/C++20 oracles, Tectonic AMS-LaTeX.
-  notes: AI-assisted research and formalization under human direction; every headline theorem is independently
-    verified across five operational Lean 4.35.0 kernels with zero sorry and zero custom axioms.
+    tool_setup: Zero-Mathlib Lean 4.35.0, local checker modes (leanchecker, leanchecker-paranoid), local
+      independent kernel implementations (con-leche, con-ron, nanoda_bin), exact Python/C++20 oracles,
+      Tectonic AMS-LaTeX.
+  notes: AI-assisted research and formalization under human direction; every selected declaration compiles
+    with zero sorry and zero custom axioms.
 review:
   status: self-assessed
-  notes: Not externally peer reviewed. Independently verified across five operational Lean 4.35.0 kernels
-    (lean, leanchecker --fresh, leanchecker-paranoid --fresh, leanexport -> con-leche --verified, con-ron
-    --verified, nanoda_bin), exact Challenge/Solution signature match, live negative tamper tests, and
-    independent Python/C++20 oracles. (Bundled lean4lean returns incompatible header on Lean 4.35.0 module
-    .olean files and is recorded as N/A.)
+  notes: 'Not externally peer reviewed. Prior commit passed Palomar mechanical verification (run 49481527162:
+    Lean 4.35.0, con-ron, NanoDa); this revision upgrades NoLine27 to an unconditional pure-kernel Lean
+    proof, scopes comparator.json to the 6 core 3D theorems, and clarifies the conditional trust boundary
+    and Apache-2.0 single-license terms. Locally checked with Lean 4.35.0, leanchecker/leanchecker-paranoid,
+    con-leche, con-ron, nanoda_bin, and dual C++20 verifiers.'
