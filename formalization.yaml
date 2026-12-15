@@ -1,0 +1,118 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+# SPDX-License-Identifier: Apache-2.0
+version: v0.4
+project:
+  name: 'Shattering the 3D Midpoint-Reducible Torus Density Ceiling: M((Z/9Z)^3) <= 222 and v_3 <= 74/243
+    in Zero-Mathlib Lean 4'
+  description: 'Zero-Mathlib, zero-bv_decide Lean 4.35.0 formalization of: (1) midpoint-reducibility iff
+    complete peeling on finite odd-order abelian groups; (2) exact F_3^3 affine-plane deficit bound |T|
+    <= 6 + D and sharp cap bound M(F_3^3) = 9; (3) the global 3D torus reduction (NoLine27 and NoPlane76
+    => M((Z/9Z)^3) <= 222 and v_3 <= 74/243 < 25/81), strictly improving Ciracioglu''s 25/81 by 1/243;
+    and (4) explicit C_5^2 size-10 reducible and size-9 inclusion-minimal non-collinear core witnesses.
+    7 Palomar targets verified across five independent Lean 4.35.0 kernels; the two finite local obstructions
+    (NoLine27, NoPlane76) are certified externally by dual independent C++20 verifiers (251,666,838 K4
+    tuples -> 0 hits).'
+  authors:
+  - 'Alexander Stephen Donahue (ORCID: 0009-0006-8168-9648, GitHub: 0thernes)'
+  responsible_maintainers:
+  - Alexander Stephen Donahue (@0thernes)
+  license: Apache-2.0
+classification:
+  arxiv:
+  - math.CO
+  - math.NT
+  - cs.LO
+  msc2020:
+  - 11B25
+  - 05D10
+  - 52C17
+  - 03B35
+  - 68V15
+sources:
+- title: 'Shattering the 3D Midpoint-Reducible Torus Density Ceiling: M((Z/9Z)^3) <= 222 and v_3 <= 74/243'
+  authors:
+  - Alexander Stephen Donahue
+  id: https://github.com/0thernes/erdos142-torus-reducibility-v3
+  type: original-proof
+  relationship: other
+  author_endorsement: participated
+  note: Original zero-Mathlib Lean 4.35.0 formalization and AMS-LaTeX preprint (not externally peer reviewed);
+    global reduction is 100% Lean-kernel verified while NoLine27 and NoPlane76 are explicit hypotheses
+    certified by dual C++20 verifiers.
+- title: A new lower bound for sets without three-term arithmetic progressions
+  authors:
+  - Christian Elsholtz
+  - J. Roth
+  id: https://arxiv.org/abs/2611.40206
+  type: article
+  location: Midpoint-reducible torus density framework (v_d)
+  relationship: background
+  author_endorsement: not-contacted
+status:
+  scope: '7 Palomar-isolated zero-Mathlib Lean 4.35.0 theorems verified across five independent kernels.
+    Explicit trust boundary: NoLine27 and NoPlane76 are passed as hypotheses to the Lean reduction and
+    verified independently by dual C++20 exhaustions (251,666,838 K4 tuples, 0 hits). Erdos Problem #142
+    remains open.'
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: &id001
+  - propext
+  - Classical.choice
+  - Quot.sound
+  main_results:
+  - declaration: TorusReducible.Palomar.isMidpointReducible_iff_peels_empty_3
+    file: Solution.lean
+    sorry_count: 0
+    axioms: *id001
+    comparator_config: comparator.json
+  - declaration: TorusReducible.Palomar.reducible_F3_3_le_9
+    file: Solution.lean
+    sorry_count: 0
+    axioms: *id001
+    comparator_config: comparator.json
+  - declaration: TorusReducible.Palomar.cap9Witness_exact
+    file: Solution.lean
+    sorry_count: 0
+    axioms: *id001
+    comparator_config: comparator.json
+  - declaration: TorusReducible.Palomar.c9_cube_shatter_222
+    file: Solution.lean
+    sorry_count: 0
+    axioms: *id001
+    comparator_config: comparator.json
+  - declaration: TorusReducible.Palomar.torus_v3_shatter_74_243
+    file: Solution.lean
+    sorry_count: 0
+    axioms: *id001
+    comparator_config: comparator.json
+  - declaration: TorusReducible.Palomar.strict_shatter_vs_ciracioglu
+    file: Solution.lean
+    sorry_count: 0
+    axioms: *id001
+    comparator_config: comparator.json
+  - declaration: TorusReducible.Palomar.c5_2_witnesses_and_noncollinear_core
+    file: Solution.lean
+    sorry_count: 0
+    axioms: *id001
+    comparator_config: comparator.json
+automation:
+  methods:
+  - method: manual
+    prompting_notes: Alexander Stephen Donahue directed problem selection, mathematical frontier targeting,
+      independent verification criteria, falsification controls, and manuscript review.
+  - method: agent
+    models:
+    - Gemini (Antigravity)
+    - Claude / Codex (local agentic workflows)
+    framework: Antigravity
+    tool_setup: Zero-Mathlib Lean 4.35.0, five independent kernel checkers (lean, leanchecker, leanchecker-paranoid,
+      con-leche, con-ron, nanoda_bin), exact Python/C++20 oracles, Tectonic AMS-LaTeX.
+  notes: AI-assisted research and formalization under human direction; every headline theorem is independently
+    verified across five operational Lean 4.35.0 kernels with zero sorry and zero custom axioms.
+review:
+  status: self-assessed
+  notes: Not externally peer reviewed. Independently verified across five operational Lean 4.35.0 kernels
+    (lean, leanchecker --fresh, leanchecker-paranoid --fresh, leanexport -> con-leche --verified, con-ron
+    --verified, nanoda_bin), exact Challenge/Solution signature match, live negative tamper tests, and
+    independent Python/C++20 oracles. (Bundled lean4lean returns incompatible header on Lean 4.35.0 module
+    .olean files and is recorded as N/A.)

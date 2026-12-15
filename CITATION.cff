@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use this formalization or white paper, please cite it as below."
+type: software
+title: "Shattering the 3D Midpoint-Reducible Torus Density Ceiling: M((Z/9Z)^3) <= 222 and v_3 <= 74/243"
+version: "1.0.0"
+date-released: "2026-12-14"
+license: Apache-2.0
+authors:
+  - family-names: "Donahue"
+    given-names: "Alexander Stephen"
+    affiliation: "Independent Researcher, Spokane, Washington, USA"
+    orcid: "https://orcid.org/0009-0006-8168-9648"
+    email: "0_0@0thernes.art"
+repository-code: "https://github.com/0thernes/erdos142-torus-reducibility-v3"
+keywords:
+  - "Erdos Problem 142"
+  - "Lean 4"
+  - "zero-Mathlib"
+  - "Palomar"
+  - "combinatorial number theory"

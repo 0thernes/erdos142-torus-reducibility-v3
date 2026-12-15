@@ -1,0 +1,9 @@
+'TorusReducible.Palomar.isMidpointReducible_iff_peels_empty_3' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TorusReducible.Palomar.reducible_F3_3_le_9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusReducible.Palomar.cap9Witness_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusReducible.Palomar.c9_cube_shatter_222' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusReducible.Palomar.torus_v3_shatter_74_243' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusReducible.Palomar.strict_shatter_vs_ciracioglu' does not depend on any axioms
+'TorusReducible.Palomar.c5_2_witnesses_and_noncollinear_core' depends on axioms: [propext, Quot.sound]

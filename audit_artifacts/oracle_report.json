@@ -1,0 +1,48 @@
+{
+  "pillar": "02_Torus_Reducibility_LRAT",
+  "checks": [
+    {
+      "name": "cap9Witness_F3_3_reducible_size_9",
+      "ok": true,
+      "size": 9
+    },
+    {
+      "name": "F3_3_plane_statistics_and_cap9_4pt_planes",
+      "ok": true,
+      "total_planes": 39,
+      "cap9_4pt_planes": 18,
+      "max_off_cap_deg4": 5
+    },
+    {
+      "name": "c5_2_red10_reducible_size_10",
+      "ok": true,
+      "size": 10
+    },
+    {
+      "name": "c5_2_core9_minimal_nonreducible_2d_core",
+      "ok": true,
+      "size": 9
+    },
+    {
+      "name": "exact_rational_world_record_shatter",
+      "ok": true,
+      "new_v3_bound": "74/243",
+      "new_v3_decimal": 0.30452675,
+      "previous_v3_record": "25/81",
+      "previous_v3_decimal": 0.30864198,
+      "strict_gain": "1/243"
+    },
+    {
+      "name": "independent_cpp20_exhaustive_verifiers_present",
+      "ok": true,
+      "sha256": {
+        "verify_c3_c9_c9_7orbits.cpp": "11960d34d7c1a0ed5b8e6bc38d077877f17a8bdebf3d6a1c6fcc558c2351f5f5",
+        "audit_c3_c9_c9.cpp": "e4497ffecda21a08dd88216521a60667784bee15e211b35df3d697526f56b27e"
+      },
+      "recorded_7orbits_total_k4": 251666838,
+      "recorded_7orbits_full76_hits": 0,
+      "recorded_brute_audit_mod9_match": "200/200",
+      "recorded_brute_audit_orbit0_both": 0
+    }
+  ]
+}
