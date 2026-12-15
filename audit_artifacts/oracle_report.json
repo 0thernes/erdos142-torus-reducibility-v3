@@ -43,6 +43,24 @@
       "recorded_7orbits_full76_hits": 0,
       "recorded_brute_audit_mod9_match": "200/200",
       "recorded_brute_audit_orbit0_both": 0
+    },
+    {
+      "name": "NoLine27_C3_C3_C9_sumset_and_27pt_core_check",
+      "ok": true,
+      "cap9_nonzero_differences": 24,
+      "cap9_omitted_axis_vectors": [
+        [
+          1,
+          1,
+          0
+        ],
+        [
+          2,
+          2,
+          0
+        ]
+      ],
+      "translated_27pt_lifts_checked_nonreducible": 27
     }
   ]
 }

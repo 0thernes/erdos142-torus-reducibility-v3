@@ -3,13 +3,13 @@
     "name": "1. Primary Lean 4.35.0 kernel (lake build)",
     "ok": true,
     "rc": 0,
-    "seconds": 0.28
+    "seconds": 171.45
   },
   {
     "name": "1b. Verbatim #print axioms audit (lean VerifyAxioms.lean)",
     "ok": true,
     "rc": 0,
-    "seconds": 0.99
+    "seconds": 0.71
   },
   {
     "name": "Axiom Policy Audit (<= [propext, Classical.choice, Quot.sound])",
@@ -27,43 +27,43 @@
     "name": "2. leanchecker --fresh Solution",
     "ok": true,
     "rc": 0,
-    "seconds": 159.07
+    "seconds": 201.48
   },
   {
     "name": "3. leanchecker-paranoid --fresh Solution",
     "ok": true,
     "rc": 0,
-    "seconds": 220.4
+    "seconds": 206.72
   },
   {
     "name": "4. lean4lean --fresh Solution",
     "ok": false,
     "rc": 1,
-    "seconds": 1.92
+    "seconds": 0.57
   },
   {
     "name": "5a. leanexport Solution",
     "ok": true,
     "rc": 0,
-    "seconds": 43.78
+    "seconds": 17.07
   },
   {
     "name": "5b. con-leche --verified Solution.export",
     "ok": true,
     "rc": 0,
-    "seconds": 52.74
+    "seconds": 45.76
   },
   {
     "name": "6. con-ron --verified Solution.export",
     "ok": true,
     "rc": 0,
-    "seconds": 19.98
+    "seconds": 27.91
   },
   {
     "name": "7. nanoda_bin Solution.export",
     "ok": true,
     "rc": 0,
-    "seconds": 141.27
+    "seconds": 171.11
   },
   {
     "name": "Challenge/Solution Exact Signature Match",
