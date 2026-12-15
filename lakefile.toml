@@ -2,6 +2,9 @@ name = "torus_reducibility_v3"
 version = "1.0.0"
 defaultTargets = ["TorusReducible", "Solution", "VerifyAxioms"]
 
+[leanOptions]
+autoImplicit = false
+
 [[lean_lib]]
 name = "TorusReducible"
 

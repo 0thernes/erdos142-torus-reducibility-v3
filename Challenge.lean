@@ -5,7 +5,7 @@ Author: Alexander Stephen Donahue (Independent Researcher, Spokane, WA, USA)
 ORCID: 0009-0006-8168-9648
 
 PALOMAR ISOLATED ZERO-IMPORT STATEMENT FILE (`Challenge.lean`) — Pillar 2.
-Contains ONLY self-contained definitions and the 7 headline theorem statements (with `sorry`
+Contains ONLY self-contained definitions and the 8 headline theorem statements (with `sorry`
 stubs strictly matching `Solution.lean` byte-for-byte in signature). Zero external imports.
 -/
 module
@@ -100,7 +100,7 @@ def c5_2_red10 : Nat × Nat → Bool := fun p =>
 def c5_2_core9 : Nat × Nat → Bool := fun p =>
   [(0, 0), (1, 2), (2, 0), (3, 2), (3, 3), (3, 4), (4, 2), (4, 3), (4, 4)].contains p
 
-/-! ### Headline Theorems (7 Targets) -/
+/-! ### Headline Theorems (8 Targets) -/
 
 /-- Target 1: Exact equivalence between core-free reducibility and iterative peeling on `(ℤ/mℤ)^3`. -/
 theorem isMidpointReducible_iff_peels_empty_3 (m : Nat) (S : Pt3 → Bool) :
@@ -119,14 +119,14 @@ theorem cap9Witness_exact :
     count3 3 cap9Witness = 9 ∧ IsReducibleOn (grid3Pts 3) (isMid3 3) cap9Witness := by
   sorry
 
-/-- Target 4: **HEADLINE SHATTER** `M((ℤ/9ℤ)^3) ≤ 222` from `NoLine27` and `NoPlane76`. -/
-theorem c9_cube_shatter_222 (hNo27 : NoLine27) (hNo76 : NoPlane76)
+/-- Target 4: **HEADLINE SHATTER** `M((ℤ/9ℤ)^3) ≤ 222` from `NoPlane76` alone (`NoLine27` is 100% Lean-kernel proved!). -/
+theorem c9_cube_shatter_222 (hNo76 : NoPlane76)
     (S : Pt3 → Bool) (hred : IsReducibleOn (grid3Pts 9) (isMid3 9) S) :
     count3 9 S ≤ 222 := by
   sorry
 
-/-- Target 5: **ALL-MULTIPLES TORUS LIFT** `243 * |S| ≤ 74 * (9 * m)^3` (`v_3 ≤ 74/243`) for all `m ≥ 1`. -/
-theorem torus_v3_shatter_74_243 (hNo27 : NoLine27) (hNo76 : NoPlane76)
+/-- Target 5: **ALL-MULTIPLES TORUS LIFT** `243 * |S| ≤ 74 * (9 * m)^3` (`v_3 ≤ 74/243`) for all `m ≥ 1` from `NoPlane76` alone. -/
+theorem torus_v3_shatter_74_243 (hNo76 : NoPlane76)
     (m : Nat) (hm : 1 ≤ m) (S : Pt3 → Bool)
     (hred : IsReducibleOn (grid3Pts (9 * m)) (isMid3 (9 * m)) S) :
     243 * count3 (9 * m) S ≤ 74 * (9 * m) ^ 3 := by
@@ -142,6 +142,10 @@ theorem c5_2_witnesses_and_noncollinear_core :
     IsReducibleOn (grid2Pts 5) (isMid2 5) c5_2_red10 ∧
     countList (grid2Pts 5) c5_2_core9 = 9 ∧
     IsCoreOn (grid2Pts 5) (isMid2 5) c5_2_core9 := by
+  sorry
+
+/-- Target 8: **UNCONDITIONAL PURE-KERNEL OBSTRUCTION** `NoLine27` (`M(C_3^2 × C_9) ≤ 26`). -/
+theorem noLine27_unconditional : NoLine27 := by
   sorry
 
 end TorusReducible.Palomar

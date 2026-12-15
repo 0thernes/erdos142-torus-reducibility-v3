@@ -8,7 +8,8 @@
     "TorusReducible.Palomar.c9_cube_shatter_222",
     "TorusReducible.Palomar.torus_v3_shatter_74_243",
     "TorusReducible.Palomar.strict_shatter_vs_ciracioglu",
-    "TorusReducible.Palomar.c5_2_witnesses_and_noncollinear_core"
+    "TorusReducible.Palomar.c5_2_witnesses_and_noncollinear_core",
+    "TorusReducible.Palomar.noLine27_unconditional"
   ],
   "permitted_axioms": [
     "propext",
