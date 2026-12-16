@@ -2,12 +2,12 @@
 
 - **Author:** Alexander Stephen Donahue (Independent Researcher, Spokane, Washington, USA)
 - **ORCID:** [0009-0006-8168-9648](https://orcid.org/0009-0006-8168-9648) · **GitHub:** [https://github.com/0thernes](https://github.com/0thernes) · **Email:** `0_0@0thernes.art`
-- **Release Version:** `v1.0.0` (Zenodo DOI [`10.5281/zenodo.25225162`](https://doi.org/10.5281/zenodo.25225162) · SWHID `swh:1:snp:62f906f105f671afdfaaaef22cc61470deb223f9`) · **Status:** *Not peer reviewed*
+- **Release Version:** `v1.1.1` (Zenodo DOI [`10.5281/zenodo.25242519`](https://doi.org/10.5281/zenodo.25242519) · SWHID `swh:1:snp:6cb8d07429444f10fff940b3bfcae6dac6f88834`) · **Status:** *Not peer reviewed*
 - **License:** **Apache-2.0** (`LICENSE` governs the entire repository snapshot, including code, documentation, and included manuscript files).
 
 ## Scope & Selected Palomar Targets (`comparator.json`, 6 declarations)
 
-All six selected declarations in `Challenge.lean` / `Solution.lean` are proved in zero-Mathlib, zero-`bv_decide` Lean `4.35.0` for the hereditary distinct-endpoint midpoint-reducibility property on finite 3D discrete tori `(ℤ/mℤ)^3` (every nonempty subset `B ⊆ S` contains a point `y ∈ B` that is the midpoint of no pair of distinct endpoints `x ≠ z` in `B` satisfying `x + z ≡ 2y (mod m)`):
+All six selected theorem **proofs** in `Solution.lean` (and all supporting modules under `TorusReducible/`) compile with zero Mathlib, zero `sorry`, zero `native_decide`, zero `bv_decide`, and axioms strictly `<= [propext, Classical.choice, Quot.sound]`. Palomar's `lake comparator` checks `Solution.lean` against the zero-import statement signatures in `Challenge.lean`, which intentionally contain `by sorry` placeholders solely in the 6 target theorem statements. They establish the hereditary distinct-endpoint midpoint-reducibility property on finite 3D discrete tori `(ℤ/mℤ)^3` (every nonempty subset `B ⊆ S` contains a point `y ∈ B` that is the midpoint of no pair of distinct endpoints `x ≠ z` in `B` satisfying `x + z ≡ 2y (mod m)`):
 
 1. `isMidpointReducible_iff_peels_empty_3`: Exact equivalence between hereditary core-free reducibility and complete iterative peeling on `(ℤ/mℤ)^3`.
 2. `reducible_F3_3_le_9`: Pure-kernel affine-plane double-counting proof of `M((ℤ/3ℤ)^3) ≤ 9` (zero `bv_decide`).

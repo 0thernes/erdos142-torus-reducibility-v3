@@ -40,8 +40,10 @@ sources:
   relationship: other
   author_endorsement: participated
   note: Original zero-Mathlib Lean 4.35.0 formalization and preprint (not externally peer reviewed; Zenodo
-    DOI 10.5281/zenodo.25225162). NoLine27 and the global 3D reduction are Lean-kernel verified; NoPlane76
-    is an explicit Lean hypothesis certified externally by dual C++20 verifiers.
+    DOI 10.5281/zenodo.25242519, SWHID swh:1:snp:6cb8d07429444f10fff940b3bfcae6dac6f88834). NoLine27 and
+    the global 3D reduction are Lean-kernel verified in Solution.lean (zero sorry in proofs, checked by
+    comparator against Challenge.lean placeholder statements); NoPlane76 is an explicit Lean hypothesis
+    certified externally by dual C++20 verifiers.
 - title: A new lower bound for sets without three-term arithmetic progressions
   authors:
   - Christian Elsholtz
