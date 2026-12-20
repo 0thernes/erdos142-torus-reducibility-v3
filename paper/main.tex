@@ -26,12 +26,11 @@
 \newcommand{\cP}{\mathcal{P}}
 \newcommand{\vthree}{v_3}
 
-\title[Unconditional NoLine27 and 3D Midpoint-Reducible Torus Density]{Unconditional Pure-Kernel \texorpdfstring{\texttt{NoLine27}}{NoLine27} and Three-Dimensional Midpoint-Reducible Torus Density Bounds: \texorpdfstring{$M((\Z/9\Z)^3) \le 222$}{M((Z/9Z)^3) <= 222} and \texorpdfstring{$\vthree \le 74/243$}{v_3 <= 74/243}}
-
+\title[Midpoint-reducible sets in three dimensions]{Midpoint-reducible sets in three dimensions\\A line bound and a conditional density bound}
 \author{Alexander Stephen Donahue}
 \address{Independent Researcher, Spokane, Washington, USA}
-\email{0\_0@0thernes.art}
-\thanks{ORCID: \href{https://orcid.org/0009-0006-8168-9648}{0009-0006-8168-9648}. GitHub: \href{https://github.com/0thernes/erdos142-torus-reducibility-v3}{0thernes/erdos142-torus-reducibility-v3}. Version 1.1.0 (15 December 2026); prior v1.0.0 Zenodo DOI \href{https://doi.org/10.5281/zenodo.25225162}{10.5281/zenodo.25225162} and Palomar mechanical run \texttt{49481527162} (\texttt{lgk2pxngbagk}). \emph{Not peer reviewed.} AI-assisted formalization and mathematical research disclosure: large language models assisted in combinatorial reduction design, C++20 exhaustive search engineering, Lean~4 coding, and manuscript typesetting; the complete global reduction, $\F_3^3$ deficit inequality, unconditional proof of \texttt{NoLine27}, all-multiples coset lift, and $C_5^2$ witnesses were independently kernel-checked across five distinct Lean~4 verifiers (\texttt{lean}, \texttt{leanchecker}, \texttt{leanchecker-paranoid}, \texttt{con-leche --verified}, \texttt{con-ron --verified}, and \texttt{nanoda\_bin}), while the sole remaining finite local hypothesis \texttt{NoPlane76} was independently audited by two distinct C++20 programs. Licensed under Apache-2.0.}
+\date{Working edition 1.1.3-dev, 20 December 2026}
+\thanks{ORCID: \href{https://orcid.org/0009-0006-8168-9648}{0009-0006-8168-9648}. \href{https://github.com/0thernes/erdos142-torus-reducibility-v3}{Source code and replication guide}. Unrefereed preprint. Language models assisted with the combinatorial argument, software, formalization and typesetting under the author's direction. Licensed under Apache 2.0.}
 
 \subjclass[2020]{11B25, 05B25, 05D10, 03B35, 68V15}
 \keywords{Midpoint-reducible sets, finite tori, cap sets in $\F_3^3$, Elsholtz--Roth torus density, Erd\H{o}s Problem \#142, Lean 4 formalization}
@@ -39,15 +38,22 @@
 \begin{document}
 
 \begin{abstract}
-We improve the upper bound on the three-dimensional midpoint-reducible torus density $v_3 = \inf_{m \ge 1} M((\Z/m\Z)^3)/m^3$, proving
+We study $v_3=\inf_{m\geq 1}M((\Z/m\Z)^3)/m^3$. Under a finite local hypothesis on four prescribed fibres, the Lean formalization gives
 \[
   M\bigl((\Z/9\Z)^3\bigr) \;\le\; 222
   \qquad\text{and consequently}\qquad
-  v_3 \;\le\; \frac{222}{729} \;=\; \frac{74}{243} \;\approx\; 0.30452675,
+  v_3 \;\le\; \frac{222}{729} \;=\; \frac{74}{243} \;\approx\; 0.30452675.
 \]
-which numerically improves on the prior $3$D benchmark $25/81 = 75/243 \approx 0.30864198$ (\c{C}{\i}rac{\i}o\u{g}lu, December 2026) by $1/243 = 3/729$. Our proof combines a completely machine-checked, zero-Mathlib, zero-\texttt{bv\_decide} Lean~4.35.0 formalization---including an \emph{unconditional pure-kernel proof of \texttt{NoLine27}} ($M(C_3^2 \times C_9) \le 26$)---with a single remaining finite local obstruction \texttt{NoPlane76} on $C_3 \times C_9 \times C_9$ (size $243$).
-
-First, working directly on the $39$ affine planes of $\F_3^3$, we prove unconditionally in Lean~4 that every cap $T \subseteq \F_3^3$ satisfies $|T| \le 9$, every $9$-cap spans at least $18$ four-point planes, every off-cap point lies on at most $8$ four-point planes, and any non-negative deficit function $\delta : \F_3^3 \to \N$ hitting every $4$-point plane of $T$ satisfies $|T| \le 6 + \sum_{u \notin T} \delta(u)$. Second, we prove \texttt{NoLine27} ($M(C_3^2 \times C_9) \le 26$) \emph{unconditionally inside the Lean~4 kernel} (\texttt{NoLine27.lean}) via $\mathrm{AGL}(3,3)$ uniqueness of $9$-caps, the $9$-Cap Sumset Dichotomy ($A + B = \F_3^3$ or $B = -A + s$), stabilizer collapse of all $26$ nonzero carry vectors to $\{(0,0,1), (1,1,0)\}$, and verified cross-fibre core certificates. Third, decomposing $(\Z/9\Z)^3$ into $27$ coset fibres modulo $3$, we prove in Lean~4 that \texttt{NoPlane76} \emph{alone} implies $|S| \le 222$ on $(\Z/9\Z)^3$ and $243\,|S| \le 74\,(9m)^3$ on $(\Z/(9m)\Z)^3$ for every $m \ge 1$. Fourth, we certify \texttt{NoPlane76} via two independent C++20 verifiers (a $7$-orbit bitset exhaustor inspecting all $251{,}666{,}838$ $K_4$ tuples with $0$ hits, audited by a zero-symmetry raw mod-$9$ brute-force verifier). All six Palomar-selected declarations in \texttt{comparator.json} (plus two auxiliary declarations) pass \texttt{lean}, \texttt{leanchecker}, \texttt{leanchecker-paranoid}, \texttt{con-leche --verified} ($59{,}122$ decls), \texttt{con-ron --verified} ($59{,}122$ decls), and \texttt{nanoda\_bin} ($60{,}557$ decls). Erd\H{o}s Problem~\#142 itself remains open.
+The ratio $74/243$ is smaller than $25/81$ by $1/243$.
+The argument uses incidence counts on the $39$ affine planes in
+$\F_3^3$. A separate Lean proof gives the unconditional line bound
+$M(C_3^2\times C_9)\leq 26$. The remaining hypothesis concerns
+reducible subsets of $C_3\times C_9^2$ with nine points above each
+of four prescribed residues. The external search checks seven orbits
+and reports no surviving extension among $251{,}666{,}838$ compatible
+quadruples. A separate raw-coordinate audit checks orbit zero only.
+The formalization retains the plane hypothesis. Erd\H{o}s Problem~\#142
+remains open.
 \end{abstract}
 
 \maketitle
@@ -58,11 +64,11 @@ A subset $S$ of a finite abelian group $G$ (typically a discrete $d$-dimensional
 
 In dimension $d = 3$, the trivial $\F_3^3$ cap-set ceiling gives $M((\Z/3\Z)^3) = 9$, hence $v_3 \le 9/27 = 1/3 \approx 0.333333$. Lifting to $(\Z/9\Z)^3$ via line restrictions ($M(C_3 \times C_3 \times C_9) \le 26$ across the $9$ parallel lines partitioning $\F_3^3$) immediately gives $M((\Z/9\Z)^3) \le 9 \times 26 = 234$ ($v_3 \le 26/81 \approx 0.320988$), and refining the fibre-count profile yielded the December 12, 2026 benchmark $v_3 \le 25/81 = 75/243 \approx 0.308642$~\cite{Ciracioglu2026} (corresponding to $225/729$).
 
-In this work we break past the $25/81$ ceiling on the same finite group $(\Z/9\Z)^3$ via a global $\F_3^3$ affine-plane deficit obstruction forced by $4$-point cap-set planes in $\mathrm{AG}(3,3)$, and we completely eliminate the $C_3^2 \times C_9$ line obstruction (\texttt{NoLine27}) from the external trust boundary by proving it unconditionally inside the zero-Mathlib Lean~4.35.0 kernel.
+We use a deficit inequality on affine planes in $\F_3^3$ to derive a conditional bound on $(\Z/9\Z)^3$. The proof of the line obstruction \texttt{NoLine27} is unconditional in Lean~4.35.0. We identify the exact premise of the plane argument and separate the formal deductions from their computational input.
 
 \subsection{Statement of Main Theorems}
 
-The six core 3D theorems below are declared in the zero-import statement file \texttt{Challenge.lean}, selected in \texttt{comparator.json}, and proved byte-for-byte in \texttt{Solution.lean} in zero-Mathlib Lean~4.35.0 (together with two auxiliary project declarations).
+The file \texttt{comparator.json} selects six declarations from the eight specifications in \texttt{Challenge.lean}. The latter contains intentional placeholders. The proofs are in \texttt{Solution.lean} and the imported library. The two remaining declarations are audited as auxiliary results.
 
 \begin{definition}[Local Obstruction Predicates \texttt{NoLine27} and \texttt{NoPlane76}]
 \leavevmode
@@ -113,8 +119,8 @@ In \texttt{Solution.lean} (\texttt{c9\_\allowbreak cube\_\allowbreak shatter\_\a
 \end{enumerate}
 \end{theorem}
 
-\begin{theorem}[Dual Exhaustive Certification of \texttt{NoPlane76}]\label{thm:cpp-cert}
-\texttt{NoPlane76} holds. Exhaustive C++20 enumeration across all $7$ orbits of the first canonical $9$-cap fibre under $\mathrm{Stab}(\{(0,0),(0,1),(1,0),(1,1)\}) \le \mathrm{Aut}(C_3 \times C_9 \times C_9)$ inspects $251{,}666{,}838$ $K_4$ tuples of mutually line-compatible $9$-caps and finds $0$ midpoint-reducible sets of size $\ge 76$ in $C_3 \times C_9 \times C_9$ (with independent zero-symmetry brute-force confirmation on Orbit~$0$). Combining Theorems~\ref{thm:noline27}, \ref{thm:shatter}, and \ref{thm:cpp-cert} gives $M((\Z/9\Z)^3) \le 222$ and $v_3 \le 74/243$.
+\begin{theorem}[Computer-assisted exclusion for the prescribed fibres]\label{thm:cpp-cert}
+For a midpoint-reducible subset of $C_3\times C_9\times C_9$ with nine points in each fibre above $(0,0),(0,1),(1,0),(1,1)$ modulo three in the last two coordinates, the seven-orbit computation gives an upper bound of $75$ points. This is the predicate \texttt{NoPlane76}. With this computational input, Theorems~\ref{thm:noline27} and~\ref{thm:shatter} give $M((\Z/9\Z)^3)\leq222$ and $v_3\leq74/243$.
 \end{theorem}
 
 \begin{theorem}[Auxiliary $C_5^2$ Extremal Reducible Set and Inclusion-Minimal 2D Core]\label{thm:c5-2}
@@ -181,7 +187,7 @@ Given any midpoint-reducible $S \subseteq (\Z/9\Z)^3$, partition $(\Z/9\Z)^3$ in
 
 \section{Unconditional Pure-Kernel Proof of \texorpdfstring{\texttt{NoLine27}}{NoLine27} (\texorpdfstring{\texttt{NoLine27.lean}}{NoLine27.lean})}\label{sec:noline27}
 
-Prior to Version 1.1.0, both \texttt{NoLine27} and \texttt{NoPlane76} sat outside the Lean kernel. We now prove \texttt{NoLine27} ($M(C_3^2 \times C_9) \le 26$) 100\% unconditionally in zero-Mathlib Lean~4.35.0 (\texttt{TorusReducible/\allowbreak NoLine27.lean}) via a five-stage algebraic-combinatorial reduction with zero SAT and zero \texttt{bv\_decide}:
+Prior to Version 1.1.0, both \texttt{NoLine27} and \texttt{NoPlane76} sat outside the Lean kernel. We now prove \texttt{NoLine27} ($M(C_3^2 \times C_9) \le 26$) unconditionally in zero-Mathlib Lean~4.35.0 (\texttt{TorusReducible/\allowbreak NoLine27.lean}) via a five-stage algebraic-combinatorial reduction with zero SAT and zero \texttt{bv\_decide}:
 
 \begin{enumerate}
   \item \emph{Fibre Cap-Set Rigidity:} Partitioning $S \subseteq C_3^2 \times C_9$ into its three $z \bmod 3$ fibres $F_0, F_1, F_2 \subseteq \F_3^3$, each $F_r$ is a midpoint-reducible subset of $\F_3^3$ and therefore a cap of size $\le 9$. Thus $|S| \ge 27$ forces $|F_0| = |F_1| = |F_2| = 9$.
@@ -191,7 +197,7 @@ Prior to Version 1.1.0, both \texttt{NoLine27} and \texttt{NoPlane76} sat outsid
   \item \emph{Stabilizer Collapse and Verified Core Certificates:} The stabilizer of \texttt{cap9Witness} in $\mathrm{AGL}(3,3)$ collapses all $26$ nonzero carry vectors $w$ to just \emph{two} representatives $w \in \{(0,0,1), (1,1,0)\}$ via an explicit $26$-entry verified table. If $F_1$ is neither a translate of $\pm\texttt{cap9Witness}$ nor contains $\pm v_0 = \pm(1,1,0)$, then $(\texttt{cap9Witness}, F_1, -\texttt{cap9Witness})$ is immediately a $27$-point core. Otherwise, swap-negation $(u_0, u_1, u_2) \mapsto (-u_2, -u_1, -u_0)$ reduces to $v_0 \in F_1$ ($702$ caps partitioned by $z$-slice profiles $\{(1,4,4), (4,1,4), (4,4,1), (3,3,3)\}$) plus the $54$ translates $\pm\texttt{cap9Witness} + s$; balanced binary-tree kernel checks (\texttt{allTree}) verify that every case contains a nonempty cross-fibre midpoint core surviving $\le 4$ peeling rounds.
 \end{enumerate}
 
-\section{Dual Independent Exhaustive Certification of \texorpdfstring{\texttt{NoPlane76}}{NoPlane76}}\label{sec:cpp}
+\section{Seven-orbit search and partial audit}\label{sec:cpp}
 
 The sole remaining finite hypothesis \texttt{NoPlane76} lives in the $243$-point group $C_3 \times C_9 \times C_9$, which decomposes into $9$ fibres isomorphic to $\F_3^3$ indexed by $(r_y, r_z) \in \F_3^2$.
 
@@ -203,49 +209,48 @@ Using the $486$-element fibre-fixing automorphism group $H \le \mathrm{Aut}(C_3 
 
 \subsection{Independent Zero-Symmetry Brute-Force Audit (\texorpdfstring{\texttt{audit\_c3\_c9\_c9.cpp}}{audit\_c3\_c9\_c9.cpp})}
 
-To rule out any bug in the carry-shift encoding, bitset construction, or symmetry reduction, an independent brute-force C++20 auditor operating directly on raw mod-$9$ coordinates confirms $200/200$ exact midpoint-peeling equivalence on random configurations and performs a zero-symmetry, zero-bitset brute-force audit of Orbit~$0$ ($133\,\mathrm{s}$): $2{,}916$ five-fibre hits, $729$ passing fibre $v_7$, $729$ passing fibre $v_5$, and $0$ passing both, matching the bitset exhaustor identically.
+The raw-coordinate C++20 auditor checks $200$ sample configurations and repeats the search on orbit zero without the symmetry or bitset acceleration. It reports $2{,}916$ five-fibre hits, $729$ passing the $v_7$ condition, $729$ passing the $v_5$ condition, and zero passing both. This comparison tests the encoding on these inputs. It leaves the other six orbits and the completeness of the reduction to be justified separately.
 
-\section{Lean 4 Verification Architecture and Multi-Kernel Audit}\label{sec:audit}
+\section{Verification and falsification}\label{sec:audit}
 
-The Lean~4.35.0 formalization (\texttt{02\_Torus\_\allowbreak Reducibility\_\allowbreak LRAT/}) comprises four library modules under \texttt{TorusReducible/} (\texttt{GridCore.lean}, \texttt{F3Geometry.lean}, \texttt{C9Cube3D.lean}, and \texttt{NoLine27.lean}) together with \texttt{Challenge.lean}, \texttt{Solution.lean}, and \texttt{VerifyAxioms.lean}, with zero Mathlib dependencies, \texttt{autoImplicit = false}, and zero \texttt{bv\_decide}, \texttt{native\_decide}, or \texttt{sorry}. All six selected declarations in \texttt{comparator.json} (and both auxiliary declarations) depend strictly on standard axioms $\subseteq \{\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}\}$.
+The library uses Lean 4.35.0 without Mathlib. The proof build imports
+\texttt{Solution.lean} and its dependencies. The isolated specifications
+in \texttt{Challenge.lean} are excluded from the proof build.
+The eight axiom reports may use only \texttt{propext},
+\texttt{Classical.choice} and \texttt{Quot.sound}.
+The assumption \texttt{NoPlane76} occurs in the types of the two
+global theorems. It is a premise, so it does not appear in their axiom lists.
 
-\FloatBarrier
-\begin{table}[htbp]
-\centering
-\caption{Independent multi-kernel verification and dual C++20 audit summary for Pillar~2 (\texttt{02\_Torus\_Reducibility\_LRAT} v1.1.0, 6/6 selected Palomar targets + 2 auxiliary declarations).}
-\label{tab:six-kernel-p2}
-\footnotesize
-\setlength{\tabcolsep}{4pt}
-\begin{tabular}{@{}llcc@{}}
+\begin{center}
+\begin{tabular}{@{}p{.29\linewidth}p{.62\linewidth}@{}}
 \toprule
-Verifier / Audit Stage & Scope & Status & Time (s) \\
+Check & What it can establish\\
 \midrule
-1. Lean 4.35.0 (\texttt{lake build}) & \texttt{TorusReducible} (incl.\ \texttt{NoLine27}), \texttt{Solution} & PASS & 171.45 \\
-1b. Verbatim \texttt{\#print axioms} & Strictly $\subseteq$ \texttt{[propext, Classical.choice, Quot.sound]} & PASS & 0.71 \\
-Static Hygiene Scan & 6 proof files; zero banned tokens / \texttt{bv\_decide} & PASS & 0.00 \\
-2. \texttt{leanchecker --fresh} & Fresh kernel re-check of \texttt{Solution} & PASS & 201.48 \\
-3. \texttt{leanchecker-paranoid} & Paranoid fresh re-check of \texttt{Solution} & PASS & 206.72 \\
-4. \texttt{lean4lean --fresh} & Incompat.\ header on 4.35.0 \texttt{module} \texttt{.olean} & N/A & 0.57 \\
-5a. \texttt{leanexport} & Full export of \texttt{Solution} ($396.2\,\mathrm{MB}$) & PASS & 17.07 \\
-5b. \texttt{con-leche --verified} & Independent Rocq-extracted kernel ($59{,}122$ decls) & PASS & 45.76 \\
-6. \texttt{con-ron --verified} & Independent Rust kernel ($59{,}122$ decls) & PASS & 27.91 \\
-7. \texttt{nanoda\_bin} & Independent Rust kernel ($60{,}557$ decls) & PASS & 171.11 \\
-8. Palomar Signature Match & Byte-exact \texttt{Challenge.lean} vs.\ \texttt{Solution.lean} & 6/6 PASS & 0.00 \\
-9. Live Negative Tamper Test & False $\F_3^3$ bound ($\le 8$) rejected by kernel & PASS & 0.00 \\
-10. Exact Python Oracle & $\F_3^3$ stats + $C_5^2$ + \texttt{NoLine27} sumset/lifts & 7/7 PASS & $<$1.0 \\
-11. C++20 7-Orbit Exhaustor & $251{,}666{,}838$ $K_4$ tuples $\to 0$ hits (\texttt{NoPlane76}) & PASS & 41.70 \\
-12. C++20 Brute-Force Audit & $200/200$ raw mod-9 match; Orbit~0 \texttt{both = 0} & PASS & 133.0 \\
+Lean declarations & The line theorem and the two implications with the plane premise.\\
+Witness control & The same proof term must certify size nine and fail at size eight.\\
+Seven-orbit search & A finite exclusion subject to the validity of the reduction, implementation and execution.\\
+Raw-coordinate audit & A check of orbit zero and sample comparisons.\\
 \bottomrule
 \end{tabular}
-\end{table}
+\end{center}
+
+A counterexample to the plane premise would consist of at least
+$76$ distinct points satisfying the four prescribed fibre counts together
+with a complete legal deletion order. A failed type check caused by an
+unavailable import provides no evidence about such a counterexample.
+The companion \href{https://github.com/0thernes/erdos-142-frontier-dossier/tree/ac42fb1721d1c834c589015028378a1b15fb5640/lab/torus_plane76/cross}{six-line study}
+checks a nonempty midpoint core in each of $6{,}732$ listed crosses.
+It still requires a geometric inclusion to show that every eligible
+normalized board contains a listed cross.
+
 \FloatBarrier
 
 \section{Honest Verification Boundaries and Limitations}
 
 \begin{enumerate}
-  \item \emph{Shrunk Lean-kernel vs.\ C++20 trust boundary.} Theorems~\ref{thm:f3-cap}, \ref{thm:deficit}, \ref{thm:noline27} (\texttt{NoLine27}), \ref{thm:c5-2}, and the global implication \texttt{NoPlane76} $\implies M((\Z/9\Z)^3) \le 222 \wedge v_3 \le 74/243$ (Theorem~\ref{thm:shatter}) are \textbf{100\% kernel-checked in Lean~4.35.0 across five independent kernels} with zero \texttt{bv\_decide}. Only the single finite local hypothesis \texttt{NoPlane76} (Theorem~\ref{thm:cpp-cert}) remains outside the Lean kernel, certified externally by two independent C++20 programs; replaying the $251.6\text{M}$-tuple $C_3 \times C_9 \times C_9$ search inside Lean remains an open engineering follow-up.
+  \item The formal line proof removes \texttt{NoLine27} from the list of external premises. The global implications still require \texttt{NoPlane76}. A proof of the outstanding geometric inclusion would suffice for the companion route.
   \item \emph{Status of Erd\H{o}s Problem \#142.} Establishing $v_3 \le 74/243$ (under \texttt{NoPlane76}) sharpens the $3$D torus-reducibility ceiling relevant to Behrend-type constructions~\cite{ElsholtzRoth2026}; Erd\H{o}s Problem~\#142 on the integer asymptotic formula for $r_k(N)$ remains open.
-  \item \emph{Third-party verifier compatibility.} Bundled \texttt{lean4lean} returns \texttt{incompatible header} on Lean~4.35.0 \texttt{module} \texttt{.olean} files and is recorded honestly as \texttt{N/A}; all five other independent kernel verifiers pass completely.
+  \item The stored verifier reports describe earlier runs. A missing executable or incompatible object format cannot count as a successful replay.
 \end{enumerate}
 
 \bibliographystyle{amsplain}

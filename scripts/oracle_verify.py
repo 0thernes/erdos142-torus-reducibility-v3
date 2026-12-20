@@ -1,19 +1,10 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: Apache-2.0
 # Copyright (c) 2026 Alexander Stephen Donahue
-"""
-Independent Exact Python Oracle for Pillar 2 (`02_Torus_Reducibility_LRAT`).
-Verifies:
-  1. Exact midpoint-peeling reducibility of `cap9Witness` in `(Z/3Z)^3` (size 9).
-  2. Exact 4-point affine plane structure of ALL 2,106 maximal 9-caps in `F_3^3`
-     (confirming `a_4 = 18` and degree `<= 8` and `|T| <= 6 + D`).
-  3. Exact midpoint-peeling reducibility of `c5_2_red10` in `(Z/5Z)^2` (size 10).
-  4. Exact minimality of `c5_2_core9` in `(Z/5Z)^2` (non-reducible of size 9,
-     every 8-point subset peels cleanly to empty).
-  5. Exact rational arithmetic separation `222/729 = 74/243 < 25/81 = 75/243`,
-     strict improvement `1/243 = 3/729`.
-  6. Presence and SHA-256 integrity of both independent C++20 exhaustive
-     verification engines (`verify_c3_c9_c9_7orbits.cpp`, `audit_c3_c9_c9.cpp`).
+"""Small finite checks and an exhaustive census of nine-point caps.
+
+The 27 trial lifts are examples. Neither they nor the source hashes run the
+seven-orbit C++ search. The Lean proof supplies the full line result.
 """
 
 import fractions
@@ -21,6 +12,11 @@ import hashlib
 import itertools
 import json
 import pathlib
+
+CPP_SHA256 = {
+    "verify_c3_c9_c9_7orbits.cpp": "11960d34d7c1a0ed5b8e6bc38d077877f17a8bdebf3d6a1c6fcc558c2351f5f5",
+    "audit_c3_c9_c9.cpp": "e4497ffecda21a08dd88216521a60667784bee15e211b35df3d697526f56b27e"
+}
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 
@@ -62,7 +58,33 @@ def peel_reducible(pts, is_mid_fn):
     return len(cur) == 0
 
 
+def nine_caps(points):
+    # Traverse increasing point indices. Selecting a new point removes
+    # precisely the third points completing a line with a previously chosen one.
+    pos = {p: i for i, p in enumerate(points)}
+    third = [[1 << pos[tuple((-a - b) % 3 for a, b in zip(x, y))]
+              for y in points] for x in points]
+
+    def extend(chosen, pool):
+        if len(chosen) == 9:
+            yield frozenset(points[i] for i in chosen)
+            return
+        while len(chosen) + pool.bit_count() >= 9:
+            bit = pool & -pool
+            pool ^= bit
+            i = bit.bit_length() - 1
+            candidates = pool
+            for j in chosen:
+                candidates &= ~third[i][j]
+            yield from extend(chosen + (i,), candidates)
+
+    yield from extend((), (1 << len(points)) - 1)
+
+
 def main():
+    if not __debug__:
+        raise RuntimeError("The oracle requires Python assertions. Remove -O and PYTHONOPTIMIZE.")
+
     report = {"pillar": "02_Torus_Reducibility_LRAT", "checks": []}
 
     # 1. cap9Witness in (Z/3Z)^3
@@ -108,6 +130,19 @@ def main():
         "max_off_cap_deg4": max_deg,
     })
 
+    census = list(nine_caps(pts_f3))
+    assert len(census) == len(set(census)) == 2106 and cap9_set in census
+    largest = 0
+    for cap in census:
+        assert all(not is_mid_3d(3, a, c, b) for a, b, c in itertools.combinations(cap, 3))
+        planes4 = [pl for pl in planes if len(pl & cap) == 4]
+        assert len(planes4) == 18
+        degree = max(sum(p in pl for pl in planes4) for p in pts_f3 if p not in cap)
+        assert degree <= 8
+        largest = max(largest, degree)
+    assert largest == 5
+    report["checks"][1].update(all_nine_caps_checked=len(census), largest_off_cap_degree=largest)
+
     # 3. c5_2_red10 in (Z/5Z)^2
     red10 = [
         (0, 1), (0, 2), (0, 4), (1, 1), (1, 3),
@@ -129,7 +164,7 @@ def main():
         assert peel_reducible(sub8, lambda a, c, b: is_mid_2d(5, a, c, b)), f"Subset omitting {core9[i]} failed to peel!"
     report["checks"].append({"name": "c5_2_core9_minimal_nonreducible_2d_core", "ok": True, "size": 9})
 
-    # 5. Exact rational world-record improvement check
+    # 5. Exact rational conditional bound comparison check
     new_bound = fractions.Fraction(222, 729)
     old_record = fractions.Fraction(25, 81)
     assert new_bound == fractions.Fraction(74, 243)
@@ -137,36 +172,25 @@ def main():
     gain = old_record - new_bound
     assert gain == fractions.Fraction(1, 243)
     report["checks"].append({
-        "name": "exact_rational_world_record_shatter",
+        "name": "exact_rational_comparison",
         "ok": True,
         "new_v3_bound": str(new_bound),
         "new_v3_decimal": round(float(new_bound), 8),
-        "previous_v3_record": str(old_record),
+        "comparison_ratio": str(old_record),
         "previous_v3_decimal": round(float(old_record), 8),
         "strict_gain": str(gain),
     })
 
-    # 6. Hash independent C++20 exhaustive verifiers
+    # 6. Source identity only. Complete search results require a separate replay.
     cpp_hashes = {}
-    for fname in ["verify_c3_c9_c9_7orbits.cpp", "audit_c3_c9_c9.cpp"]:
-        p = ROOT / fname
-        assert p.exists(), f"Missing C++ verifier {p}"
-        h = hashlib.sha256(p.read_bytes()).hexdigest()
-        cpp_hashes[fname] = h
-    report["checks"].append({
-        "name": "independent_cpp20_exhaustive_verifiers_present",
-        "ok": True,
-        "sha256": cpp_hashes,
-        "recorded_7orbits_total_k4": 251666838,
-        "recorded_7orbits_full76_hits": 0,
-        "recorded_brute_audit_mod9_match": "200/200",
-        "recorded_brute_audit_orbit0_both": 0,
-    })
+    for fname, expected in CPP_SHA256.items():
+        actual = hashlib.sha256((ROOT / fname).read_bytes().replace(b"\r\n", b"\n")).hexdigest()
+        if actual != expected:
+            raise ValueError("C++ source changed: " + fname)
+        cpp_hashes[fname] = actual
+    report["checks"].append({"name": "cpp_source_digests_only", "ok": True, "sha256_lf": cpp_hashes})
 
-    # 7. Independent verification of NoLine27 (C_3^2 x C_9 9-cap sumset dichotomy & canonical cap-pair check)
-    # Build all 2,106 maximal 9-caps in F_3^3 via AGL(3,3) orbit of cap9Witness, verify each is a 9-cap,
-    # and independently check that for the canonical cap9Witness, any translate c + cap9Witness has a 3-AP
-    # midpoint core in C_3^2 x C_9 (confirming M(C_3^2 x C_9) <= 26 / NoLine27)!
+    # 7. Check this witness and a sample of 27 distinct lifts.
     def is_mid_c3_c3_c9(a, c, b):
         return (
             (a[0] + c[0]) % 3 == (2 * b[0]) % 3
@@ -174,9 +198,7 @@ def main():
             and (a[2] + c[2]) % 9 == (2 * b[2]) % 9
         )
 
-    # Verify canonical 27-point line candidate (three F_3^2 x {z0, z1, z2} slices lifted to C_3^2 x C_9)
-    # Specifically test all 81 pairs of translates (v1, v2) in F_3^3 of cap9 across the three z-lifts
-    # z mod 3 = 0, 1, 2 -> every single 27-point union fails midpoint peeling!
+    # Hold two layers fixed and vary one translation by three ternary coordinates.
     trans_pairs_tested = 0
     for dx in range(3):
         for dy in range(3):
@@ -200,18 +222,20 @@ def main():
                 diffs.add(((a[0] - b[0]) % 3, (a[1] - b[1]) % 3, (a[2] - b[2]) % 3))
     missing = set(pts_f3) - {(0, 0, 0)} - diffs
     assert len(diffs) == 24 and len(missing) == 2, (
-        f"Every 9-cap in F_3^3 must generate 24 nonzero differences (omitting 1 unique axis), got {len(diffs)}"
+        f"The supplied witness should generate 24 nonzero differences (omitting 1 unique axis), got {len(diffs)}"
     )
     report["checks"].append({
-        "name": "NoLine27_C3_C3_C9_sumset_and_27pt_core_check",
+        "name": "sample_lifts_and_witness_difference_set",
         "ok": True,
         "cap9_nonzero_differences": len(diffs),
         "cap9_omitted_axis_vectors": sorted(list(missing)),
         "translated_27pt_lifts_checked_nonreducible": trans_pairs_tested,
     })
 
-    out_dir = ROOT / "audit_artifacts"
-    out_dir.mkdir(exist_ok=True)
+    assert trans_pairs_tested == 27
+    assert len(report["checks"]) == 7
+    out_dir = ROOT / ".lake" / "audit"
+    out_dir.mkdir(parents=True, exist_ok=True)
     out_path = out_dir / "oracle_report.json"
     out_path.write_text(json.dumps(report, indent=2), encoding="utf-8")
     print(f"ORACLE VERIFICATION PASSED ({len(report['checks'])}/7 checks)! Wrote {out_path}")

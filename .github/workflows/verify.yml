@@ -7,11 +7,21 @@ on:
   pull_request:
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
   verify:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
+    timeout-minutes: 55
     steps:
       - uses: actions/checkout@v4
+
+      - name: Check source inventory, declarations and finite examples
+        run: |
+          python3 -I -B scripts/check_inventory.py
+          python3 -I -B scripts/test_claims.py
+          python3 -I -B scripts/oracle_verify.py
 
       - name: Install elan and Lean 4.35.0
         run: |
@@ -22,7 +32,7 @@ jobs:
       - name: Build and verify Lean 4.35.0 proofs (zero Mathlib)
         run: |
           lake build
-          lake env lean -DwarningAsError=true VerifyAxioms.lean
+          python3 -I -B scripts/audit_claims.py
           lake env leanchecker --fresh TorusReducible
           lake env leanchecker --fresh Solution
 
