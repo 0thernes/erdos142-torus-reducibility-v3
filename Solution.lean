@@ -4,8 +4,8 @@ Copyright (c) 2026 Alexander Stephen Donahue
 Author: Alexander Stephen Donahue (Independent Researcher, Spokane, WA, USA)
 ORCID: 0009-0006-8168-9648
 
-PALOMAR SOLUTION FILE (`Solution.lean`) — Pillar 2.
-Discharges all 8 headline targets from `Challenge.lean` with byte-exact signatures,
+PALOMAR SOLUTION FILE (`Solution.lean`) — Pillar 2 (v2.0.0).
+Discharges all 11 headline targets (9 selected + 2 auxiliary) from `Challenge.lean` with byte-exact signatures,
 zero `sorry`, zero `admit`, zero `native_decide`, zero `bv_decide`, and standard axioms only.
 -/
 module
@@ -109,7 +109,7 @@ private theorem peelIter_bridge {α : Type} [DecidableEq α] (M : TorusReducible
   | 0, _ => rfl
   | k + 1, S => peelIter_bridge M k (TorusReducible.peelStep M S)
 
-/-! ### Headline Theorems (8 Targets — Byte-Exact Match to `Challenge.lean`) -/
+/-! ### Headline Theorems (11 Targets — Byte-Exact Match to `Challenge.lean`) -/
 
 /-- Target 1: Exact equivalence between core-free reducibility and iterative peeling on `(ℤ/mℤ)^3`. -/
 theorem isMidpointReducible_iff_peels_empty_3 (m : Nat) (S : Pt3 → Bool) :
@@ -161,5 +161,22 @@ theorem c5_2_witnesses_and_noncollinear_core :
 /-- Target 8: **UNCONDITIONAL PURE-KERNEL OBSTRUCTION** `NoLine27` (`M(C_3^2 × C_9) ≤ 26`). -/
 theorem noLine27_unconditional : NoLine27 :=
   TorusReducible.noLine27_proved
+
+/-- Target 9: **UNCONDITIONAL PURE-KERNEL OBSTRUCTION** `NoPlane76` (`M(C_3 × C_9^2) ≤ 75` under four 9-cap corner fibres). -/
+theorem noPlane76_unconditional : NoPlane76 :=
+  TorusReducible.Plane.Closure.noPlane76_unconditional
+
+/-- Target 10: **UNCONDITIONAL HEADLINE SHATTER** `M((ℤ/9ℤ)^3) ≤ 222` (zero external hypotheses). -/
+theorem c9_cube_shatter_222_unconditional
+    (S : Pt3 → Bool) (hred : IsReducibleOn (grid3Pts 9) (isMid3 9) S) :
+    count3 9 S ≤ 222 :=
+  TorusReducible.Plane.Closure.c9_cube_shatter_222_unconditional S hred
+
+/-- Target 11: **UNCONDITIONAL ALL-MULTIPLES TORUS LIFT** `243 * |S| ≤ 74 * (9 * m)^3` (`v_3 ≤ 74/243`) for all `m ≥ 1` (zero external hypotheses). -/
+theorem torus_v3_shatter_74_243_unconditional
+    (m : Nat) (hm : 1 ≤ m) (S : Pt3 → Bool)
+    (hred : IsReducibleOn (grid3Pts (9 * m)) (isMid3 (9 * m)) S) :
+    243 * count3 (9 * m) S ≤ 74 * (9 * m) ^ 3 :=
+  TorusReducible.Plane.Closure.torus_v3_shatter_74_243_unconditional m hm S hred
 
 end TorusReducible.Palomar

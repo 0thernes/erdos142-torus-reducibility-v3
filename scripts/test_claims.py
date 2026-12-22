@@ -43,6 +43,9 @@ class ClaimChecks(unittest.TestCase):
         source = (HERE.parent / "Solution.lean").read_text(encoding="utf-8")
         with self.assertRaises(ValueError):
             audit.signatures(source.replace("(hNo76 : NoPlane76)", "(hNo76 : True)", 1))
+        with self.assertRaises(ValueError):
+            audit.signatures(source.replace("theorem noPlane76_unconditional : NoPlane76 :=",
+                                            "theorem noPlane76_unconditional (hNo76 : NoPlane76) : NoPlane76 :=", 1))
 
 
 if __name__ == "__main__":

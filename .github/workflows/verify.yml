@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: Apache-2.0
-name: Verify Lean 4.35.0 Proofs
+name: Verify Lean 4.36.0 Proofs
 
 on:
   push:
@@ -13,7 +13,7 @@ permissions:
 jobs:
   verify:
     runs-on: ubuntu-24.04
-    timeout-minutes: 55
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
 
@@ -23,13 +23,13 @@ jobs:
           python3 -I -B scripts/test_claims.py
           python3 -I -B scripts/oracle_verify.py
 
-      - name: Install elan and Lean 4.35.0
+      - name: Install elan and Lean 4.36.0
         run: |
           curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
-          "$HOME/.elan/bin/elan" toolchain install leanprover/lean4:v4.35.0
+          "$HOME/.elan/bin/elan" toolchain install leanprover/lean4:v4.36.0
 
-      - name: Build and verify Lean 4.35.0 proofs (zero Mathlib)
+      - name: Build and verify Lean 4.36.0 proofs (zero Mathlib)
         run: |
           lake build
           python3 -I -B scripts/audit_claims.py

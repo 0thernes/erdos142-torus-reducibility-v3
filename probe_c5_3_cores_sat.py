@@ -2,9 +2,9 @@
 # SPDX-License-Identifier: Apache-2.0
 # Fast CaDiCaL SAT/UNSAT + CEGAR probe on C_5^3 (125 pts) using ALL 775 line-4 clauses
 # + ALL minimal 2D cores of C_5^2 (2,000 size-9 + 600 size-10) on selected/all 155 planes + 3D CEGAR!
-import itertools, pathlib, subprocess, tempfile, time
+import itertools, os, pathlib, shutil, subprocess, tempfile, time
 
-CADICAL = r"C:\Users\Alexa\.elan\toolchains\leanprover--lean4---v4.35.0\bin\cadical.exe"
+CADICAL = os.environ.get("CADICAL") or shutil.which("cadical") or "cadical"
 
 def pt3(x, y, z): return x * 25 + y * 5 + z
 

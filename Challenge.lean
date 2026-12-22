@@ -4,8 +4,8 @@ Copyright (c) 2026 Alexander Stephen Donahue
 Author: Alexander Stephen Donahue (Independent Researcher, Spokane, WA, USA)
 ORCID: 0009-0006-8168-9648
 
-PALOMAR ISOLATED ZERO-IMPORT STATEMENT FILE (`Challenge.lean`) — Pillar 2.
-Contains self-contained definitions and the 6 selected 3D Palomar targets (+ 2 auxiliary declarations) (with `sorry`
+PALOMAR ISOLATED ZERO-IMPORT STATEMENT FILE (`Challenge.lean`) — Pillar 2 (v2.0.0).
+Contains self-contained definitions and the 9 selected 3D Palomar targets (+ 2 auxiliary declarations) (with `sorry`
 stubs strictly matching `Solution.lean` byte-for-byte in signature). Zero external imports.
 -/
 module
@@ -100,7 +100,7 @@ def c5_2_red10 : Nat × Nat → Bool := fun p =>
 def c5_2_core9 : Nat × Nat → Bool := fun p =>
   [(0, 0), (1, 2), (2, 0), (3, 2), (3, 3), (3, 4), (4, 2), (4, 3), (4, 4)].contains p
 
-/-! ### Headline Theorems (8 Targets) -/
+/-! ### Headline Theorems (11 Targets: 9 Selected + 2 Auxiliary) -/
 
 /-- Target 1: Exact equivalence between core-free reducibility and iterative peeling on `(ℤ/mℤ)^3`. -/
 theorem isMidpointReducible_iff_peels_empty_3 (m : Nat) (S : Pt3 → Bool) :
@@ -146,6 +146,23 @@ theorem c5_2_witnesses_and_noncollinear_core :
 
 /-- Target 8: **UNCONDITIONAL PURE-KERNEL OBSTRUCTION** `NoLine27` (`M(C_3^2 × C_9) ≤ 26`). -/
 theorem noLine27_unconditional : NoLine27 := by
+  sorry
+
+/-- Target 9: **UNCONDITIONAL PURE-KERNEL OBSTRUCTION** `NoPlane76` (`M(C_3 × C_9^2) ≤ 75` under four 9-cap corner fibres). -/
+theorem noPlane76_unconditional : NoPlane76 := by
+  sorry
+
+/-- Target 10: **UNCONDITIONAL HEADLINE SHATTER** `M((ℤ/9ℤ)^3) ≤ 222` (zero external hypotheses). -/
+theorem c9_cube_shatter_222_unconditional
+    (S : Pt3 → Bool) (hred : IsReducibleOn (grid3Pts 9) (isMid3 9) S) :
+    count3 9 S ≤ 222 := by
+  sorry
+
+/-- Target 11: **UNCONDITIONAL ALL-MULTIPLES TORUS LIFT** `243 * |S| ≤ 74 * (9 * m)^3` (`v_3 ≤ 74/243`) for all `m ≥ 1` (zero external hypotheses). -/
+theorem torus_v3_shatter_74_243_unconditional
+    (m : Nat) (hm : 1 ≤ m) (S : Pt3 → Bool)
+    (hred : IsReducibleOn (grid3Pts (9 * m)) (isMid3 (9 * m)) S) :
+    243 * count3 (9 * m) S ≤ 74 * (9 * m) ^ 3 := by
   sorry
 
 end TorusReducible.Palomar

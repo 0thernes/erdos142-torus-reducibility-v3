@@ -1,22 +1,21 @@
 # Claims and ways to check them
 
-The following names refer to the namespace `TorusReducible.Palomar` in [Solution.lean](Solution.lean). This is unrefereed work by Alexander Stephen Donahue.
+The following names refer to the namespace `TorusReducible.Palomar` in [Solution.lean](Solution.lean) (release `2.0.0`). This is unrefereed work by Alexander Stephen Donahue.
 
-| Declaration | What would contradict the stated conclusion |
-|---|---|
-| `isMidpointReducible_iff_peels_empty_3` | A modular grid and set for which the hereditary and peeling predicates disagree |
-| `reducible_F3_3_le_9` | A reducible set of at least ten points in C₃³ |
-| `cap9Witness_exact` | A count different from nine, or a nonempty midpoint core in the specified witness |
-| `noLine27_unconditional` | A reducible set of at least 27 points in C₃ × C₃ × C₉ |
-| `c9_cube_shatter_222` | A reducible 223-point set in C₉³ together with the truth of `NoPlane76` |
-| `torus_v3_shatter_74_243` | A positive m and a reducible set in $(\mathbb Z/(9m)\mathbb Z)^3$ with 243 times its size greater than 74(9m)³ together with the truth of `NoPlane76` |
+| Declaration | Premise status | What would contradict the stated conclusion |
+|---|---|---|
+| `isMidpointReducible_iff_peels_empty_3` | Unconditional | A modular grid and set for which the hereditary and peeling predicates disagree |
+| `reducible_F3_3_le_9` | Unconditional | A reducible set of at least ten points in $C_3^3$ |
+| `cap9Witness_exact` | Unconditional | A count different from nine, or a nonempty midpoint core in the specified witness |
+| `noLine27_unconditional` | Unconditional | A reducible set of at least 27 points in $C_3 \times C_3 \times C_9$ |
+| `noPlane76_unconditional` | **Unconditional (new in v2.0.0)** | A reducible set of at least 76 points in $C_3 \times C_9 \times C_9$ with nine points in each of the four canonical fibres over $(0,0),(0,1),(1,0),(1,1) \in \mathbb{F}_3^2$ |
+| `c9_cube_shatter_222_unconditional` | **Unconditional (new in v2.0.0)** | Any reducible 223-point set in $(\mathbb{Z}/9\mathbb{Z})^3$ |
+| `torus_v3_shatter_74_243_unconditional` | **Unconditional (new in v2.0.0)** | Any integer $m \ge 1$ and reducible subset $S \subseteq (\mathbb{Z}/(9m)\mathbb{Z})^3$ with $243 |S| > 74(9m)^3$ |
+| `c9_cube_shatter_222` | Legacy conditional wrapper (`hNo76 : NoPlane76`) | Preserved byte-exact for backward compatibility with v1.x |
+| `torus_v3_shatter_74_243` | Legacy conditional wrapper (`hNo76 : NoPlane76`) | Preserved byte-exact for backward compatibility with v1.x |
 
-The auxiliary declarations `strict_shatter_vs_ciracioglu` and `c5_2_witnesses_and_noncollinear_core` cover the exact numerical comparison and explicit examples in C₅². Their statements are outside the six comparator targets.
+The auxiliary declarations `strict_shatter_vs_ciracioglu` (zero axioms) and `c5_2_witnesses_and_noncollinear_core` cover the exact numerical comparison $74/243 < 25/81$ and explicit examples in $C_5^2$. Their statements sit outside the nine comparator targets in [comparator.json](comparator.json) and are audited alongside them by [VerifyAxioms.lean](VerifyAxioms.lean) and [scripts/audit_claims.py](scripts/audit_claims.py).
 
-## The outstanding premise
+## Complete discharge of `NoPlane76` in v2.0.0
 
-A counterexample to `NoPlane76` is a reducible subset of C₃ × C₉ × C₉ with at least 76 points and exactly nine in each fibre over (0,0), (0,1), (1,0), (1,1) modulo three in the last two coordinates. Supply the coordinates and a complete legal deletion order. A counterexample to this premise alone would invalidate the proposed computational justification. The two implications could remain true.
-
-The [seven-orbit program](verify_c3_c9_c9_7orbits.cpp) reports 251,666,838 compatible quadruples and zero surviving extensions. The [raw-coordinate auditor](audit_c3_c9_c9.cpp) checks 200 test cases and orbit zero only. The latter does not replay all seven orbits. Source hashes establish which implementation was supplied. They do not check its mathematics or execute the search.
-
-The [companion verification](https://github.com/0thernes/erdos-142-frontier-dossier/tree/ac42fb1721d1c834c589015028378a1b15fb5640/lab/torus_plane76) uses a different reduction. Its [table proof](https://github.com/0thernes/erdos-142-frontier-dossier/tree/ac42fb1721d1c834c589015028378a1b15fb5640/lab/torus_plane76/extension) requires two inclusions. Its [core proof](https://github.com/0thernes/erdos-142-frontier-dossier/tree/ac42fb1721d1c834c589015028378a1b15fb5640/lab/torus_plane76/cross) requires one. Either route would suffice if its remaining coverage conditions were proved.
+In v1.x, `NoPlane76` was an explicit premise of the global bounds supported externally by [verify_c3_c9_c9_7orbits.cpp](verify_c3_c9_c9_7orbits.cpp) and [audit_c3_c9_c9.cpp](audit_c3_c9_c9.cpp). In v2.0.0, `TorusReducible/Plane76/SixClosure.lean` proves `Blocks.SixCoverage` and `noPlane76_unconditional : NoPlane76` completely inside the zero-Mathlib Lean 4.36.0 kernel (zero `sorry`, zero `admit`, zero `native_decide`, zero `bv_decide`, standard axioms `[propext, Classical.choice, Quot.sound]` only, verified with `lake env leanchecker --fresh`). The historical C++ search programs remain in the repository solely as independent cross-checks.

@@ -4,6 +4,7 @@ public import TorusReducible.GridCore
 public import TorusReducible.F3Geometry
 public import TorusReducible.C9Cube3D
 public import TorusReducible.NoLine27
+public import TorusReducible.Plane76.SixClosure
 
 @[expose] public section
 

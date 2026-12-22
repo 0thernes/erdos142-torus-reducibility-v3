@@ -16,7 +16,11 @@ SELECTED = (
     "noLine27_unconditional",
     "c9_cube_shatter_222",
     "torus_v3_shatter_74_243",
+    "noPlane76_unconditional",
+    "c9_cube_shatter_222_unconditional",
+    "torus_v3_shatter_74_243_unconditional",
 )
+CONDITIONAL_LEGACY = {"c9_cube_shatter_222", "torus_v3_shatter_74_243"}
 AUXILIARY = ("strict_shatter_vs_ciracioglu", "c5_2_witnesses_and_noncollinear_core")
 EXPECTED = {PREFIX + n for n in SELECTED + AUXILIARY}
 PERMITTED = {"propext", "Classical.choice", "Quot.sound"}
@@ -50,16 +54,17 @@ def check_reports(text):
 
 
 def signatures(source):
-    # This deliberately handles the eight simple theorem headers in this study.
+    # This deliberately handles the eleven simple theorem headers in v2.0.0.
     # The comparator is still needed for a general elaborated statement comparison.
     headers = re.findall(r"^theorem\s+([a-zA-Z0-9_]+)\b(.*?):=", source, re.M | re.S)
-    require(len(headers) == 8, "Expected eight theorem headers")
+    require(len(headers) == 11, "Expected eleven theorem headers")
     result = {n: s.strip() for n, s in headers}
     require(set(result) == set(SELECTED + AUXILIARY), "Wrong declaration inventory")
     for n in SELECTED + AUXILIARY:
-        require(("hNo76 : NoPlane76" in result[n]) == (n in SELECTED[4:]),
+        require(("hNo76 : NoPlane76" in result[n]) == (n in CONDITIONAL_LEGACY),
                 "Changed coverage hypothesis in " + n)
     require(result["noLine27_unconditional"] == ": NoLine27", "Changed line predicate")
+    require(result["noPlane76_unconditional"] == ": NoPlane76", "Changed plane predicate")
     return result
 
 
@@ -113,14 +118,14 @@ def main():
     check_sources()
     if args.saved_output:
         check_reports(args.saved_output.read_text(encoding="utf-8"))
-        print("Saved output only. Eight declarations recorded. No compilation or controls.")
+        print("Saved output only. Eleven declarations recorded. No compilation or controls.")
         return
     result = lean("VerifyAxioms.lean")
     require(result.returncode == 0, result.stdout)
     print(result.stdout, end="")
     check_reports(result.stdout)
     controls()
-    print("Six selected and two auxiliary declarations checked. The two global bounds assume NoPlane76.")
+    print("Nine selected and two auxiliary declarations checked. NoPlane76, M((Z/9Z)^3)<=222, and v_3<=74/243 are unconditional.")
 
 
 if __name__ == "__main__":

@@ -1,11 +1,14 @@
 # Verification boundaries
 
-The proof of `NoLine27` in [the library](TorusReducible/NoLine27.lean) is unconditional. The local plane statement `NoPlane76` is a hypothesis of both global theorems in [Solution.lean](Solution.lean). Read the [claim ledger](CLAIMS.md) for the restricted domain and an explicit falsification criterion.
+In version **2.0.0**, `noLine27_unconditional`, `noPlane76_unconditional`, `c9_cube_shatter_222_unconditional`, and `torus_v3_shatter_74_243_unconditional` in [Solution.lean](Solution.lean) are **unconditional pure-kernel Lean 4.36.0 theorems** with zero external mathematical premises, zero Mathlib, zero `sorry`, zero `admit`, zero `native_decide`, and zero `bv_decide`. Their axioms are audited strictly within `[propext, Classical.choice, Quot.sound]`, and both `TorusReducible` and `Solution` are independently replayed via `lake env leanchecker --fresh`.
 
-The C++ search and the partial audit are external computations. Source integrity, successful compilation, absence of a counterexample in a test sample and complete search coverage are distinct checks. Default CI does not run the full C++ enumeration or certify its coverage.
+## Explicit scope and non-claims
 
-The [stored verification outputs](audit_artifacts/) describe earlier runs. Different programs and different modes of the same program should be counted separately. The historical `lean4lean` header incompatibility is not a pass. No external verification run or registry entry establishes peer review, priority or a solution of Erdős #142. This study is concerned with finite groups and a density bound. It supplies no asymptotic equivalent for the integer problem.
+1. **Trusted computing base:** Formal verification depends on the soundness of Lean 4.36.0's kernel and `leanchecker --fresh`, together with faithful reading of the definitions in [Challenge.lean](Challenge.lean) and [Solution.lean](Solution.lean). Every finite computational certificate (`decide +kernel`) is checked directly by Lean's kernel rather than an external oracle.
+2. **Legacy declarations and historical C++ artifacts:** The legacy conditional wrappers `c9_cube_shatter_222` and `torus_v3_shatter_74_243` are retained byte-exact for v1.x compatibility. The C++ programs (`verify_c3_c9_c9_7orbits.cpp`, `audit_c3_c9_c9.cpp`) and older reports under `audit_artifacts/` are archived historical cross-checks and are no longer premises of any theorem.
+3. **Erdős Problem #142 remains open:** Proving $M((\mathbb{Z}/9\mathbb{Z})^3) \le 222$ and $v_3 \le 74/243 < 25/81$ improves the 3D midpoint-reducible torus density upper bound relevant to Elsholtz--Roth geometric-notched constructions. It does not solve Erdős Problem #142 or supply an asymptotic equivalent for integer progression-free sets $r_k(N)$.
+4. **No external peer review implied:** No CI check, registry entry, or archive snapshot establishes formal peer review or mathematical priority.
 
 ## Authorship and assistance
 
-Alexander Stephen Donahue directed this research. Large language models assisted with mathematical exploration, Lean development, implementation, testing and typesetting. The document and software remain subject to independent review.
+Alexander Stephen Donahue directed this research, mathematical problem selection, proof architecture, verification standards, and manuscript review. Large language models assisted with combinatorial proof engineering, Lean 4 formalization, code generation, testing, and typesetting. All claims and code remain subject to independent human review.

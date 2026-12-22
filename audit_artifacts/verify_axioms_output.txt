@@ -8,3 +8,8 @@
 'TorusReducible.Palomar.strict_shatter_vs_ciracioglu' does not depend on any axioms
 'TorusReducible.Palomar.c5_2_witnesses_and_noncollinear_core' depends on axioms: [propext, Quot.sound]
 'TorusReducible.Palomar.noLine27_unconditional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusReducible.Palomar.noPlane76_unconditional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusReducible.Palomar.c9_cube_shatter_222_unconditional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TorusReducible.Palomar.torus_v3_shatter_74_243_unconditional' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

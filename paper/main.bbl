@@ -21,6 +21,11 @@ Faruk~Eren \c{C}{\i}rac{\i}o\u{g}lu, \emph{Upper bound $v_3 \le 25/81$ for
   three-dimensional midpoint-reducible torus density}, Community benchmark
   contribution (12 December 2026), 2026.
 
+\bibitem{deMouraUllrich2021}
+Leonardo de~Moura and Sebastian Ullrich, \emph{The {Lean 4} theorem prover and
+  programming language}, Automated Deduction -- CADE 28, Lecture Notes in
+  Computer Science, vol. 12699, Springer, 2021, pp.~625--635.
+
 \bibitem{ElsholtzRoth2026}
 Christian Elsholtz and Stefan Roth, \emph{Improved lower bounds for sets
   without three-term arithmetic progressions via torus reducibility and notched

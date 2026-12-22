@@ -14,11 +14,12 @@ Target: M(C_5^3) <= 38 -> v_3 <= 38/125 = 0.30400 < 25/81 = 0.30864!
 import itertools
 import os
 import pathlib
+import shutil
 import subprocess
 import tempfile
 import time
 
-CADICAL = r"C:\Users\Alexa\.elan\toolchains\leanprover--lean4---v4.35.0\bin\cadical.exe"
+CADICAL = os.environ.get("CADICAL") or shutil.which("cadical") or "cadical"
 
 def pts_C5_3():
     return [(x, y, z) for x in range(5) for y in range(5) for z in range(5)]
